@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Global Climate Change: Interactive Infographic</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <h1 class="logo"><i class="fas fa-globe-americas"></i> Climate Insights</h1>
+            <div class="nav-links">
+                <a href="#overview">Overview</a>
+                <a href="#temperature">Temperature</a>
+                <a href="#emissions">Emissions</a>
+                <a href="#impact">Impact</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="overview">
+        <div class="container">
+            <h2 class="hero-title">Global Climate Change</h2>
+            <p class="hero-subtitle">An Interactive Journey Through Data</p>
+            <div class="scroll-indicator">
+                <i class="fas fa-chevron-down"></i>
+            </div>
+        </div>
+    </section>
+
+    <!-- Key Statistics Section -->
+    <section class="stats-section">
+        <div class="container">
+            <h2 class="section-title">Key Statistics</h2>
+            <div class="stats-grid">
+                <div class="stat-card" data-tooltip="Average global temperature increase since pre-industrial times">
+                    <i class="fas fa-temperature-high"></i>
+                    <div class="stat-number" data-target="1.1">0</div>
+                    <div class="stat-unit">°C</div>
+                    <div class="stat-label">Temperature Rise</div>
+                </div>
+                <div class="stat-card" data-tooltip="Annual CO2 emissions in billion metric tons">
+                    <i class="fas fa-smog"></i>
+                    <div class="stat-number" data-target="36.8">0</div>
+                    <div class="stat-unit">Gt</div>
+                    <div class="stat-label">CO2 Emissions</div>
+                </div>
+                <div class="stat-card" data-tooltip="Rate of sea level rise per year">
+                    <i class="fas fa-water"></i>
+                    <div class="stat-number" data-target="3.4">0</div>
+                    <div class="stat-unit">mm</div>
+                    <div class="stat-label">Sea Level Rise</div>
+                </div>
+                <div class="stat-card" data-tooltip="Percentage of Arctic ice loss per decade">
+                    <i class="fas fa-snowflake"></i>
+                    <div class="stat-number" data-target="13">0</div>
+                    <div class="stat-unit">%</div>
+                    <div class="stat-label">Ice Loss/Decade</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Temperature Trends Section -->
+    <section class="temperature-section" id="temperature">
+        <div class="container">
+            <h2 class="section-title">Global Temperature Trends</h2>
+            <div class="chart-controls">
+                <button class="btn-control active" data-period="decade">Last Decade</button>
+                <button class="btn-control" data-period="century">Last Century</button>
+                <button class="btn-control" data-period="all">All Time</button>
+            </div>
+            <div class="chart-container">
+                <canvas id="temperatureChart"></canvas>
+            </div>
+            <div class="temperature-info">
+                <p class="info-text">
+                    <i class="fas fa-info-circle"></i>
+                    Hover over the chart to see detailed temperature data for each year
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- CO2 Emissions Section -->
+    <section class="emissions-section" id="emissions">
+        <div class="container">
+            <h2 class="section-title">CO2 Emissions by Region</h2>
+            <div class="emissions-wrapper">
+                <div class="emissions-chart">
+                    <div class="bar-chart" id="emissionsChart"></div>
+                </div>
+                <div class="emissions-details" id="emissionsDetails">
+                    <h3>Select a region to see details</h3>
+                    <p>Click on any bar to explore emissions data</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Interactive Impact Visualization -->
+    <section class="impact-section" id="impact">
+        <div class="container">
+            <h2 class="section-title">Climate Impact Scenarios</h2>
+            <div class="scenario-controls">
+                <div class="slider-control">
+                    <label for="tempSlider">Temperature Increase: <span id="tempValue">2.0</span>°C</label>
+                    <input type="range" id="tempSlider" min="1" max="4" step="0.1" value="2">
+                </div>
+            </div>
+            <div class="impact-grid">
+                <div class="impact-card">
+                    <i class="fas fa-house-flood-water"></i>
+                    <h3>Sea Level Rise</h3>
+                    <div class="impact-value" id="seaLevel">0.5m</div>
+                    <p class="impact-description">Projected by 2100</p>
+                </div>
+                <div class="impact-card">
+                    <i class="fas fa-cloud-sun-rain"></i>
+                    <h3>Extreme Weather</h3>
+                    <div class="impact-value" id="extremeWeather">+50%</div>
+                    <p class="impact-description">Increase in frequency</p>
+                </div>
+                <div class="impact-card">
+                    <i class="fas fa-seedling"></i>
+                    <h3>Agricultural Impact</h3>
+                    <div class="impact-value" id="agriculture">-15%</div>
+                    <p class="impact-description">Crop yield change</p>
+                </div>
+                <div class="impact-card">
+                    <i class="fas fa-users"></i>
+                    <h3>Population at Risk</h3>
+                    <div class="impact-value" id="population">250M</div>
+                    <p class="impact-description">People affected</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Timeline Section -->
+    <section class="timeline-section">
+        <div class="container">
+            <h2 class="section-title">Historical Climate Events</h2>
+            <div class="timeline" id="timeline">
+                <div class="timeline-item" data-year="1958" data-tooltip="Charles Keeling begins measuring CO2 at Mauna Loa">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <h3>1958</h3>
+                        <p>CO2 Monitoring Begins</p>
+                    </div>
+                </div>
+                <div class="timeline-item" data-year="1988" data-tooltip="Intergovernmental Panel on Climate Change established">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <h3>1988</h3>
+                        <p>IPCC Established</p>
+                    </div>
+                </div>
+                <div class="timeline-item" data-year="1997" data-tooltip="Kyoto Protocol adopted to reduce greenhouse gas emissions">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <h3>1997</h3>
+                        <p>Kyoto Protocol</p>
+                    </div>
+                </div>
+                <div class="timeline-item" data-year="2015" data-tooltip="Paris Agreement aims to limit global warming to 1.5°C">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <h3>2015</h3>
+                        <p>Paris Agreement</p>
+                    </div>
+                </div>
+                <div class="timeline-item" data-year="2023" data-tooltip="Hottest year on record globally">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <h3>2023</h3>
+                        <p>Hottest Year Recorded</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Data Sources Section -->
+    <section class="sources-section">
+        <div class="container">
+            <h2 class="section-title">Data Sources</h2>
+            <div class="sources-grid">
+                <div class="source-card">
+                    <i class="fas fa-satellite"></i>
+                    <h3>NASA</h3>
+                    <p>Global Climate Change Data</p>
+                </div>
+                <div class="source-card">
+                    <i class="fas fa-cloud"></i>
+                    <h3>NOAA</h3>
+                    <p>Climate Monitoring</p>
+                </div>
+                <div class="source-card">
+                    <i class="fas fa-book"></i>
+                    <h3>IPCC</h3>
+                    <p>Assessment Reports</p>
+                </div>
+                <div class="source-card">
+                    <i class="fas fa-chart-line"></i>
+                    <h3>World Bank</h3>
+                    <p>Environmental Data</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2026 Climate Insights - Interactive Infographic Project</p>
+            <p>Created by Chhavi | Data visualization for educational purposes</p>
+        </div>
+    </footer>
+
+    <!-- Tooltip Element -->
+    <div class="tooltip" id="tooltip"></div>
+
+    <script src="script.js"></script>
+</body>
+</html>
